@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Practice Task</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.dark-mode {
+    background-color:lightcoral;
+    color: white;
+}
+
+.styled-heading {
+    color: teal;
+    font-size: 32px;
+    border-bottom: 3px solid teal;
+    padding: 5px;
+}
+
+.photo {
+    width: 250px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+</style>
+<body>
+
+    <h2 id="title">DOM Practice Task</h2>
+
+    <button id="add-style">Add Style</button>
+    <button id="remove-style">Remove Style</button>
+    <button id="toggle-bg">Toggle Background</button>
+    <button id="show-img">Show Image</button>
+    <button id="remove-img">Remove Image</button>
+
+    <div id="img-container"></div>
+
+     <script src="script.js"></script> 
+</body>
+</html>
+<script>
+let title = document.getElementById("title");
+let container = document.getElementById("img-container");
+let currentImg = null;
+
+
+document.getElementById("toggle-bg").addEventListener("click", function () {
+    document.body.classList.toggle("dark-mode");
+});
+
+document.getElementById("add-style").addEventListener("click", function () {
+    title.classList.add("styled-heading");
+});
+
+
+
+document.getElementById("remove-style").addEventListener("click", function () {
+    title.classList.remove("styled-heading");
+});
+
+
+document.getElementById("show-img").addEventListener("click", function () {
+
+    // If image already exists, do nothing
+    if (currentImg !== null) return;
+
+    let img = document.createElement("img");
+    img.setAttribute("src", "https://picsum.photos/200");
+    img.classList.add("photo");
+
+    container.appendChild(img);
+    currentImg = img;  // store reference
+});
+
+
+document.getElementById("remove-img").addEventListener("click", function () {
+
+    if (currentImg) {
+        container.removeChild(currentImg);
+        currentImg = null;
+    }
+});
+</script>
